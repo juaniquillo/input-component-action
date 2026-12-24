@@ -138,7 +138,7 @@ final class InputComposer
             $component->setAttributes($attributes);
         }
 
-        $component = $this->resolveComponentHook(
+        return $this->resolveComponentHook(
             component: $component,
             closure: $callback,
             input: $input,
@@ -146,8 +146,6 @@ final class InputComposer
             values: $this->values,
             errors: $this->errors,
         );
-
-        return $component;
     }
 
     /**
@@ -167,9 +165,7 @@ final class InputComposer
     public function addCheckableAndSelectableAttribute(InputInterface $input, InputComponentRecipeInterface $recipe, BackendComponent&ContentComponent&ThemeComponent $component, ValueManager $valueResolver, mixed $value = null): void
     {
         if ($recipe->isCheckable() || $recipe->isSelectable()) {
-            $isSelected = false;
-
-            if ($recipe->useParentValue() && $this->parent) {
+            if ($recipe->useParentValue() && $this->parent instanceof InputInterface) {
                 $parentValue = $valueResolver->resolve($this->parent, Support::getRecipe($this->parent));
                 $isSelected = $this->valueMatches($value, $parentValue);
             } else {

@@ -8,6 +8,7 @@ use Juaniquillo\BackendComponents\Enums\ComponentEnum;
 use Juaniquillo\InputComponentAction\Bags\DefaultComponentBag;
 use Juaniquillo\InputComponentAction\Bags\DefaultDisableBag;
 use Juaniquillo\InputComponentAction\Contracts\DisableBag;
+use Juaniquillo\InputComponentAction\Contracts\InputGroup;
 use Juaniquillo\InputComponentAction\Groups\SoleInputGroup;
 
 /**
@@ -24,7 +25,7 @@ abstract class ChoiceComponentRecipe extends InputComponentRecipe
     {
         $this->ensureInputType();
 
-        if ($this->getInputGroup() === null) {
+        if (! $this->getInputGroup() instanceof InputGroup) {
             $this->setInputGroup(new SoleInputGroup)
                 ->setLabelAsInputContent(true);
 

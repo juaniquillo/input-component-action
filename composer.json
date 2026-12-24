@@ -10,10 +10,10 @@
         }
     ],
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "illuminate/support": "^12.0||^13.0",
         "juaniquillo/crud-assistant": "^0.3.0",
-        "juaniquillo/laravel-backend-component": "^0.12.0",
+        "juaniquillo/laravel-backend-component": "^0.13.0",
         "juaniquillo/base-backend-component": "^0.1.0"
     },
     "require-dev": {
@@ -21,7 +21,8 @@
         "laravel/pao": "^1.1",
         "laravel/pint": "^1.27",
         "orchestra/testbench": "^10.9",
-        "pestphp/pest": "^4.4"
+        "pestphp/pest": "^4.4",
+        "rector/rector": "^2.1"
     },
     "autoload": {
         "psr-4": {
@@ -42,12 +43,16 @@
         "test-coverage": "vendor/bin/pest --coverage",
         "format": "vendor/bin/pint",
         "format:check": "vendor/bin/pint --test",
+        "rector": "vendor/bin/rector process",
+        "rector:check": "vendor/bin/rector process --dry-run",
         "qa": [
+            "@composer run rector:check",
             "@composer run format",
             "@composer run analyse",
             "@composer run test"
         ],
         "qa:ci": [
+            "@composer run rector:check",
             "@composer run analyse",
             "@composer run format:check",
             "@composer run test"
