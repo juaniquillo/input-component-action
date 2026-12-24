@@ -23,7 +23,6 @@ final class DefaultErrorManager implements ErrorManager
 
         $recipeError = $recipe->getInputError();
         $errorDefault = $errors[$name] ?? null;
-        $error = null;
 
         if ($recipeError instanceof Closure) {
             $error = $recipeError($input, $errors);

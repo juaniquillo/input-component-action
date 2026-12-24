@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Juaniquillo\InputComponentAction\Resolvers;
 
 use Juaniquillo\CrudAssistant\Contracts\InputInterface;
+use Juaniquillo\CrudAssistant\Contracts\RecipeInterface;
 
 /**
  * Decides whether an input is addressed to the current action.
  */
-final class InputEligibility
+final readonly class InputEligibility
 {
     public function __construct(
         private string $identifier,
@@ -24,7 +25,7 @@ final class InputEligibility
     {
         $recipe = $input->getRecipe($this->identifier);
 
-        if ($recipe && $recipe->isIgnored()) {
+        if ($recipe instanceof RecipeInterface && $recipe->isIgnored()) {
             return false;
         }
 

@@ -17,9 +17,9 @@ help-text components, using recipes to customize every slot.
 
 ## Requirements
 
-- PHP `^8.3`
+- PHP `^8.4`
 - `juaniquillo/crud-assistant` `^0.3.0`
-- `juaniquillo/laravel-backend-component` `^0.12.0`
+- `juaniquillo/laravel-backend-component` `^0.13.0`
 - `juaniquillo/base-backend-component` `^0.1.0`
 - Laravel (for rendering)
 
@@ -427,10 +427,11 @@ Themes are applied per slot through `DefaultThemeBag`.
 ## Testing
 
 ```bash
-composer test       # Pest
-composer analyse    # PHPStan (level 8)
-composer format     # Pint
-composer qa         # format → analyse → test
+composer test         # Pest
+composer analyse      # PHPStan (level 8)
+composer format       # Pint
+composer rector:check # Rector (dry run)
+composer qa           # Rector check → format → analyse → test
 ```
 
 [Laravel PAO](https://github.com/laravel/pao) is installed as a dev

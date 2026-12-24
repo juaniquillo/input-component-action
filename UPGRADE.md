@@ -7,10 +7,20 @@ changes in the current rewrite.
 > `^0.3.0`. If your app is still on `0.2.x`, upgrade CrudAssistant first and
 > follow its own upgrade guide.
 >
-> It also requires `juaniquillo/laravel-backend-component` `^0.12.0` (which itself
+> It also requires `juaniquillo/laravel-backend-component` `^0.13.0` (which itself
 > requires `juaniquillo/base-backend-component` `^0.1.0`), where
 > the former builders are now factories. This package does not wrap those classes;
 > follow the upstream upgrade guide if your app uses them directly.
+
+## 0.13.0. PHP 8.4
+
+This package now requires PHP `^8.4` and `juaniquillo/laravel-backend-component`
+`^0.13.0` (which requires PHP `^8.4`). No API changes. Rector is now part of the
+development QA pipeline.
+
+```bash
+composer require juaniquillo/laravel-backend-component:^0.13.0
+```
 
 ## 0.12.0. Framework-agnostic contracts moved to Base Backend Component
 

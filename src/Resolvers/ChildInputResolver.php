@@ -7,6 +7,7 @@ namespace Juaniquillo\InputComponentAction\Resolvers;
 use Closure;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ContentComponent;
+use Juaniquillo\CrudAssistant\Contracts\InputCollectionInterface;
 use Juaniquillo\CrudAssistant\Contracts\InputInterface;
 use Juaniquillo\InputComponentAction\Contracts\ComponentBag;
 use Juaniquillo\InputComponentAction\Contracts\ErrorManager;
@@ -19,7 +20,7 @@ use Juaniquillo\InputComponentAction\Utilities\Support;
 /**
  * Resolves the sub-elements of an input into renderable components.
  */
-final class ChildInputResolver
+final readonly class ChildInputResolver
 {
     public function __construct(
         private InputEligibility $eligibility,
@@ -40,17 +41,11 @@ final class ChildInputResolver
     {
         $subElements = $input->getSubElements();
 
-        if (! $subElements) {
+        if (! $subElements instanceof InputCollectionInterface) {
             return false;
         }
 
-        foreach ($subElements->getInputs() as $child) {
-            if ($this->canResolve($child)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($subElements->getInputs(), fn (InputInterface $child): bool => $this->canResolve($child));
     }
 
     /**
@@ -60,7 +55,7 @@ final class ChildInputResolver
     {
         $subElements = $input->getSubElements();
 
-        if (! $subElements) {
+        if (! $subElements instanceof InputCollectionInterface) {
             return null;
         }
 
