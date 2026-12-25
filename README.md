@@ -18,9 +18,9 @@ help-text components, using recipes to customize every slot.
 ## Requirements
 
 - PHP `^8.4`
-- `juaniquillo/crud-assistant` `^0.3.0`
+- `juaniquillo/crud-assistant` `^0.4.0`
 - `juaniquillo/laravel-backend-component` `^0.13.0`
-- `juaniquillo/base-backend-component` `^0.1.0`
+- `juaniquillo/base-backend-component` `^0.2.0`
 - Laravel (for rendering)
 
 ## Install
