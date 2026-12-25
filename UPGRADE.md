@@ -4,11 +4,11 @@ This package is pre-1.0. This guide covers the API cleanup and behavior
 changes in the current rewrite.
 
 > **Dependency note:** this version targets `juaniquillo/crud-assistant`
-> `^0.3.0`. If your app is still on `0.2.x`, upgrade CrudAssistant first and
-> follow its own upgrade guide.
+> `^0.4.0`. If your app is still on an earlier release, upgrade CrudAssistant
+> first and follow its own upgrade guide.
 >
 > It also requires `juaniquillo/laravel-backend-component` `^0.13.0` (which itself
-> requires `juaniquillo/base-backend-component` `^0.1.0`), where
+> requires `juaniquillo/base-backend-component` `^0.2.0`), where
 > the former builders are now factories. This package does not wrap those classes;
 > follow the upstream upgrade guide if your app uses them directly.
 
